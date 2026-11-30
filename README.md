@@ -1,4 +1,4 @@
-# BUCT-robocup ｜ RoboCup 家庭服务机器人（校赛）
+﻿# BUCT-robocup ｜ RoboCup 家庭服务机器人（校赛）
 
 WE WILL MAKE IT MAYBE.
 北京化工大学智能服务机器人大赛 / RoboCup 机器人世界杯中国赛 家庭组项目校赛。
@@ -112,8 +112,11 @@ WE WILL MAKE IT MAYBE.
 | [docs/底盘启动与架空验收.md](docs/底盘启动与架空验收.md) | 实际启动入口、驱动源码初检、静止反馈、三轴测试和待验证停止保护 |
 | [docs/停转确认与指令断流执行卡.md](docs/停转确认与指令断流执行卡.md) | D1 yaw 实际停转确认与 D2 指令断流停车的逐步执行卡、判定口径、证据回填与边界 |
 | [docs/指令看门狗.md](docs/指令看门狗.md) | 上位机 `/cmd_vel` 看门狗：行为、启动、实机验证结果与保护边界 |
+| [docs/视觉识物.md](docs/视觉识物.md) | 相机 + BPU YOLOv8 九类识别：颜色顺序根因、修复版节点、香蕉实测 0.68@0.58m 与边界 |
 | [tools/base_forward_probe.py](tools/base_forward_probe.py) | 有时长/速度限制的架空三轴测试及CSV/目视记录；历史--watchdog参数不用于新D3链路；退出尝试重复零速，不能替代下位机保护 |
 | [tools/cmd_vel_watchdog.py](tools/cmd_vel_watchdog.py) | 历史同话题看门狗，有自订阅计时局限；新测试改用分离式 D3 门控 |
+| [tools/yolo_bpu_detector_rgb.py](tools/yolo_bpu_detector_rgb.py) | 厂商九类 BPU 识别节点的颜色修复副本（BGR→RGB） |
+| [tools/start_camera_yolo.sh](tools/start_camera_yolo.sh) | 一键起相机 + 识别并打印 /yolo_result |
 | [tools/controller_death_test.py](tools/controller_death_test.py) | 历史停发消息测试；实际不是进程强杀，不能作为 MCU 独立保护证据 |
 | [tests/check_forward_probe.py](tests/check_forward_probe.py) | 不连接机器人、不依赖 ROS 的脚本控制流程模拟检查 |
 | [tests/check_cmd_vel_watchdog.py](tests/check_cmd_vel_watchdog.py) | 看门狗判定逻辑的离线检查（启动保持、超时触发、释放、边界） |
