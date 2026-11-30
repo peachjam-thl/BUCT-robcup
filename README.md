@@ -117,6 +117,7 @@ WE WILL MAKE IT MAYBE.
 | [tools/cmd_vel_watchdog.py](tools/cmd_vel_watchdog.py) | 历史同话题看门狗，有自订阅计时局限；新测试改用分离式 D3 门控 |
 | [tools/yolo_bpu_detector_rgb.py](tools/yolo_bpu_detector_rgb.py) | 厂商九类 BPU 识别节点的颜色修复副本（BGR→RGB） |
 | [tools/start_camera_yolo.sh](tools/start_camera_yolo.sh) | 一键起相机 + 识别并打印 /yolo_result |
+| [tools/map_relocalize.py](tools/map_relocalize.py) | 只读全局重定位：用一帧 `/scan` 在已知空闲栅格上粗搜 (x,y,yaw) |
 | [tools/controller_death_test.py](tools/controller_death_test.py) | 历史停发消息测试；实际不是进程强杀，不能作为 MCU 独立保护证据 |
 | [tests/check_forward_probe.py](tests/check_forward_probe.py) | 不连接机器人、不依赖 ROS 的脚本控制流程模拟检查 |
 | [tests/check_cmd_vel_watchdog.py](tests/check_cmd_vel_watchdog.py) | 看门狗判定逻辑的离线检查（启动保持、超时触发、释放、边界） |
