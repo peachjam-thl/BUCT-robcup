@@ -28,6 +28,9 @@
 | 文件 / 目录 | 内容 |
 | --- | --- |
 | [docs/视觉识物.md](../docs/视觉识物.md) | 相机 + BPU YOLOv8 九类识别：香蕉输出0.68、深度估计0.58 m；输入处理根因与配准待复核 |
+| [docs/二维码识别与播报.md](../docs/二维码识别与播报.md) | 二维码解码 + 中文播报：真实相机实测、尺寸约束（码宽≥150 px）、播报去重规则 |
+| [tools/qr_detector.py](../tools/qr_detector.py) | 二维码检测：原图→补白边→定位裁剪放大三级解码，发 `/qr_result`（含 `qr=0` 清旧） |
+| [tools/target_announcer.py](../tools/target_announcer.py) | 播报节点：连续确认、一次出现只播一次、异步队列 `aplay` 预生成中文 |
 
 ## 连接与系统维护
 
