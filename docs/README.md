@@ -32,6 +32,12 @@
 | [tools/qr_detector.py](../tools/qr_detector.py) | 二维码检测：原图→补白边→定位裁剪放大三级解码，发 `/qr_result`（含 `qr=0` 清旧） |
 | [tools/target_announcer.py](../tools/target_announcer.py) | 播报节点：连续确认、一次出现只播一次、异步队列 `aplay` 预生成中文 |
 
+## 厂商标准操作整理
+
+| 文件 / 目录 | 内容 |
+| --- | --- |
+| [docs/在线文档操作总结_识图与语音合成_2026-12-07.md](在线文档操作总结_识图与语音合成_2026-12-07.md) | **厂商参考**（S1 建图 / S2 定位航点 / S3 YOLO 识物 / S4 语音播报）：包名与路径、启动命令、`/yolo/detection` JSON 字段、离线 MSC TTS 的授权与音库要求、`waypoint_cycle` 误触发等坑。整理自在线文档，**未在本车逐项验证**；与本车实测冲突时以实测为准 |
+
 ## 连接与系统维护
 
 | 文件 / 目录 | 内容 |
