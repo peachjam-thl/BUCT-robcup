@@ -1,0 +1,11 @@
+{
+  "nodes": [
+    "static_session_final_check",
+    "_ros2cli_daemon_10_a2226fb900154bc08ff55ce0c91615ff"
+  ],
+  "selected_processes": [],
+  "cmd_vel_publishers": 0,
+  "cmd_vel_subscribers": 0,
+  "base_started_by_session": false,
+  "motion_commands_sent": false
+}

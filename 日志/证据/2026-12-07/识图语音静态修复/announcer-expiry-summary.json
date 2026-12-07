@@ -1,0 +1,8 @@
+{
+  "banana_spoken": 1,
+  "expiry_observed": true,
+  "queued_drop_observed": true,
+  "playing_cancel_observed": true,
+  "duplicate_stamp_queued": false,
+  "pass": true
+}

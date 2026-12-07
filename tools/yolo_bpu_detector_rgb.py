@@ -1,16 +1,11 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""BPU YOLOv8 九类识别（厂商节点的颜色修复版）。
+"""厂商九类模型的静态检测节点，放~/tools直接运行。
 
-来源：厂商 `wheeltec_ros2/src/yolo_bpu_detector/.../yolo_bpu_node.py` 的副本，
-唯一改动是 `bgr2nv12()` 先把 BGR 转成 RGB 再做 YUV_I420 —— 模型按 RGB 训练，
-原版直接对 BGR 做 YUV 转换，颜色反了以后类别分数接近 0（实测全图最大 0.019），
-修复后同一帧香蕉得到 0.738。
-
-不改厂商安装文件，本副本放 ~/tools/ 直接 `python3` 运行。
-模型：~/wheeltec_ros2/yolov8n_detect_bayese_640x640_nv12.bin（9 类）。
-输出：/yolo_result，格式 `detected=N, label=<类>, score=<分数>, distance=<米>`。
-说明与边界见 docs/视觉识物.md。
+使用车载pyeasy_dnn同步接口；每个图像stamp最多推理一次，过期不作正例。
+主接口/yolo/detection为JSON，旧/yolo_result保留诊断兼容。
+颜色顺序根因未确认；深度只作未配准估计，JSON的distance_valid固定false。
+说明与验收边界见docs/视觉识物.md。
 """
 
 import rclpy
@@ -26,7 +21,9 @@ import numpy as np
 import threading
 import time
 
-import bpu_infer_lib
+import json
+import hashlib
+from hobot_dnn import pyeasy_dnn
 
 
 def sigmoid(x):
@@ -130,8 +127,7 @@ class BPUYolo:
         self.conf_thres = conf_thres
         self.iou_thres = iou_thres
 
-        self.inf = bpu_infer_lib.Infer(False)
-        self.inf.load_model(self.model_path)
+        self.model = pyeasy_dnn.load(self.model_path)[0]
         print(f"[BPU] 模型加载完成: {self.model_path}")
 
     def _reshape_output(self, output: np.ndarray) -> np.ndarray:
@@ -202,11 +198,8 @@ class BPUYolo:
         resized = cv2.resize(frame_bgr, (self.input_w, self.input_h))
         nv12 = bgr2nv12(resized)
 
-        self.inf.read_input(nv12, 0)
-        self.inf.forward(0)
-
-        output = self.inf.get_infer_res_np_float32(0)
-        print(f"[BPU] raw output shape: {output.shape}")
+        output = self.model.forward(nv12)[0].buffer.copy()
+        self.output_hash = hashlib.sha256(output.tobytes()).hexdigest()[:16]
 
         dets_640 = self.postprocess(output)
 
@@ -236,6 +229,9 @@ class YoloBpuNode(Node):
 
         self.latest_color_msg = None
         self.latest_depth_msg = None
+        self.last_color_rx = 0.0
+        self.processed_stamp = None
+        self.stale_sent = False
         self.lock = threading.Lock()
 
         self.min_infer_interval = 0.1
@@ -278,6 +274,7 @@ class YoloBpuNode(Node):
         )
 
         self.result_pub = self.create_publisher(String, RESULT_TOPIC, 10)
+        self.json_pub = self.create_publisher(String, '/yolo/detection', 10)
 
         self.stop_flag = False
         self.yolo_thread = threading.Thread(
@@ -290,6 +287,7 @@ class YoloBpuNode(Node):
     def color_callback(self, msg: Image):
         with self.lock:
             self.latest_color_msg = msg
+            self.last_color_rx = time.monotonic()
 
     def depth_callback(self, msg: Image):
         with self.lock:
@@ -319,11 +317,27 @@ class YoloBpuNode(Node):
             with self.lock:
                 color_msg = self.latest_color_msg
                 depth_msg = self.latest_depth_msg
+                received = self.last_color_rx
 
             if color_msg is None:
                 self.debug_skip('没有收到彩色图像')
                 time.sleep(0.001)
                 continue
+
+            stamp = (color_msg.header.stamp.sec, color_msg.header.stamp.nanosec)
+            age = (self.get_clock().now().nanoseconds -
+                   (stamp[0] * 1000000000 + stamp[1])) / 1e9
+            if time.monotonic() - received > 0.5 or age > 0.5 or age < -0.1:
+                if not self.stale_sent:
+                    self.publish_result(color_msg, [], 'image_stale')
+                    self.stale_sent = True
+                time.sleep(0.02)
+                continue
+            if self.processed_stamp is not None and stamp <= self.processed_stamp:
+                time.sleep(0.005)
+                continue
+            self.processed_stamp = stamp
+            self.stale_sent = False
 
             frame = self.bridge.imgmsg_to_cv2(
                 color_msg, desired_encoding='bgr8'
@@ -349,9 +363,20 @@ class YoloBpuNode(Node):
                 self.printed_depth_info = True
 
             # ====== BPU YOLO 推理 ======
-            dets = self.yolo.infer(frame)
+            try:
+                dets = self.yolo.infer(frame)
+            except Exception as exc:
+                self.get_logger().error('infer failed: %s' % exc)
+                self.publish_result(color_msg, [], 'infer_error')
+                continue
+            if (self.get_clock().now().nanoseconds -
+                (stamp[0] * 1000000000 + stamp[1])) / 1e9 > 0.5:
+                self.publish_result(color_msg, [], 'infer_stale')
+                continue
+            self.publish_result(color_msg, dets, 'ok')
 
             if len(dets) == 0:
+                self.result_pub.publish(String(data='detected=0'))
                 self.debug_skip('这一帧没有检测到目标')
                 continue
 
@@ -424,7 +449,23 @@ class YoloBpuNode(Node):
             fps = 1.0 / max(t1 - t0, 1e-6)
             self.get_logger().debug(f'BPU YOLO FPS ~ {fps:.1f}')
 
-    # ------------------ 深度转距离（自动识别单位） ------------------
+    def publish_result(self, image, dets, status):
+        rows = [{'class_id': d.cls_id, 'label': CLASS_NAMES[d.cls_id],
+                 'score': d.score, 'bbox_xyxy': [d.x1,d.y1,d.x2,d.y2]}
+                for d in dets if 0 <= d.cls_id < len(CLASS_NAMES)]
+        payload = {'stamp': {'sec': image.header.stamp.sec,
+                             'nanosec': image.header.stamp.nanosec},
+                   'frame_id': image.header.frame_id,
+                   'image_width': image.width, 'image_height': image.height,
+                   'detected': bool(rows), 'status': status, 'detections': rows,
+                   'distance_m': None, 'distance_valid': False,
+                   'output_hash': getattr(self.yolo, 'output_hash', None)}
+        payload.update(rows[0] if rows else
+                       {'class_id': None, 'label': None, 'score': None, 'bbox_xyxy': None})
+        self.json_pub.publish(String(data=json.dumps(payload, allow_nan=False)))
+        if status != 'ok': self.result_pub.publish(String(data='detected=0'))
+
+    # ------------------ 未配准深度估计，仅供旧接口诊断 ------------------
 
     def get_distance_from_depth(self, depth_frame, cx, cy):
         """
@@ -472,6 +513,7 @@ class YoloBpuNode(Node):
 
     def destroy_node(self):
         self.stop_flag = True
+        self.yolo_thread.join(timeout=2)
         return super().destroy_node()
 
 

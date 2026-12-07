@@ -1,146 +1,151 @@
 #!/usr/bin/env python3
-"""任务播报节点：把识别结果变成中文语音（异步队列、稳定确认、去重、过期清理）。
+"""QR/YOLO JSON播报：0.5秒过期、3个不同stamp确认、有界队列。
 
-订阅：
-    /qr_result    std_msgs/String   "qr=1,text=..." / "qr=0"
-    /yolo_result  std_msgs/String   "detected=1, label=..., score=..., distance=..."
-
-播报规则（v2，修掉 v1 的两个问题）：
-    - **稳定确认**：同一目标连续出现 >= CONFIRM 次才播，避免画面抖动导致重复播报；
-    - **按目标去重**：每个目标用自己的时间戳，COOLDOWN 秒内不重复；
-    - **清空不等于重置计时**：收到 qr=0 / detected=0 只清零"连续出现"计数，
-      保留去重时间戳，避免 1/0 闪烁时反复播报；
-    - 播放用预生成的讯飞中文 wav（车上已有），不依赖在线 TTS。
-
-用法（车上）：
-    python3 ~/tools/target_announcer.py [--room room1]
+旧YOLO文本无图像时间戳，仅接收其负例。房间默认不播，需显式配置。
 """
 import argparse
+import json
+import math
 import os
 import queue
 import re
 import subprocess
 import threading
 import time
-
+import wave
 import rclpy
 from rclpy.node import Node
 from std_msgs.msg import String
+from detection_state import DetectionState, json_stamp
 
 AUDIO_DIR = os.path.expanduser('~/wheeltec_ros2/src/tts_make_ros2/audio')
-COOLDOWN = 10.0   # 同一目标最短重复间隔（秒）
-CONFIRM = 3       # 连续出现多少次才播（qr 约 2 Hz -> 约 1.5 s）
-
-QR_TEXT_MAP = {
-    'BUCT-ROBOT-TARGET-1': ['banana.wav'],
-    'BUCT-TARGET-1': ['banana.wav'],
-    'BUCT-ROBOT-TARGET-2': ['cup.wav'],
-    'BUCT-ROBOT-TARGET-3': ['bottle.wav'],
-}
-ITEM_AUDIO = {name: '%s.wav' % name for name in
-              ('apple', 'banana', 'book', 'bottle', 'cup', 'keyboard', 'mouse', 'orange', 'teacup')}
+ITEM_AUDIO = {x: x+'.wav' for x in
+              ('apple','banana','book','bottle','cup','keyboard','mouse','orange','teacup')}
+QR_TEXT_MAP = {'BUCT-ROBOT-TARGET-1': ['banana.wav'], 'BUCT-TARGET-1': ['banana.wav'],
+               'BUCT-ROBOT-TARGET-2': ['cup.wav'], 'BUCT-ROBOT-TARGET-3': ['bottle.wav']}
 
 
 class Announcer(Node):
-    def __init__(self, room_audio):
+    def __init__(self, args):
         super().__init__('target_announcer')
-        if room_audio and not room_audio.endswith('.wav'):
-            room_audio += '.wav'
-        self.room_audio = room_audio
-        self.q = queue.Queue()
-        self.count = {}      # key -> 连续出现次数
-        self.last_ann = {}   # key -> 上次播报时间
-        self.spoken = set()  # 本轮出现里已经播过的目标（目标移走后清空）
-        threading.Thread(target=self._run, daemon=True).start()
+        self.args, self.state = args, DetectionState()
+        self.lock = threading.RLock()
+        self.q, self.stop = queue.Queue(maxsize=4), threading.Event()
+        self.seq = 0
         self.create_subscription(String, '/qr_result', self.on_qr, 10)
-        self.create_subscription(String, '/yolo_result', self.on_yolo, 10)
-        self.get_logger().info('target_announcer v2 启动，房间音频=%s，确认=%d 次，冷却=%.0fs'
-                               % (room_audio, CONFIRM, COOLDOWN))
+        self.create_subscription(String, '/yolo/detection', self.on_json, 10)
+        self.create_subscription(String, '/yolo_result', self.on_legacy, 10)
+        self.create_timer(0.05, self.tick)
+        self.worker = threading.Thread(target=self.run_audio, daemon=True)
+        self.worker.start()
+        self.get_logger().info('v3 JSON freshness=0.5s confirm=3 queue=4 room=%s' % args.room)
 
-    # ---------- 回调 ----------
-    def on_qr(self, msg):
-        text = msg.data.strip()
-        m = re.search(r'qr=(\d+)(?:,text=(.*))?', text)
-        if not m:
-            return
-        if m.group(1) != '1':
-            self.reset_count('qr')
-            return
-        content = (m.group(2) or '').strip()
-        wavs = list(QR_TEXT_MAP.get(content, []))
-        if not wavs:
-            return
-        self.confirm('qr:' + content, wavs, 'QR 命中 %s' % content)
+    def clear(self, source, reason):
+        with self.lock: removed = self.state.clear(source)
+        if removed: self.get_logger().info('[CLEAR] %s %s' % (reason, removed))
 
-    def on_yolo(self, msg):
-        text = msg.data.strip()
-        det = re.search(r'detected\s*=\s*([01])', text)
-        if det and det.group(1) != '1':
-            self.reset_count('yolo')
-            return
-        lab = re.search(r'label\s*=\s*([A-Za-z0-9_]+)', text)
-        if not lab:
-            return
-        label = lab.group(1)
-        wav = ITEM_AUDIO.get(label)
-        if wav:
-            self.confirm('yolo:' + label, [wav], 'YOLO 命中 %s' % label)
+    def tick(self):
+        with self.lock: removed = self.state.expire(time.monotonic())
+        if removed: self.get_logger().info('[EXPIRED] 清空 %s' % removed)
 
-    # ---------- 判定 ----------
-    def reset_count(self, prefix):
-        for k in list(self.count):
-            if k.startswith(prefix + ':'):
-                self.count[k] = 0
-        # 目标离开画面：下一轮出现可以再播一次
-        for k in list(self.spoken):
-            if k.startswith(prefix + ':'):
-                self.spoken.discard(k)
-
-    def confirm(self, key, wavs, reason):
-        n = self.count.get(key, 0) + 1
-        self.count[key] = n
-        if n < CONFIRM:
-            return
-        if key in self.spoken:
-            return
-        now = time.time()
-        if now - self.last_ann.get(key, 0) < COOLDOWN:
-            return
-        self.spoken.add(key)
-        self.last_ann[key] = now
-        self.count[key] = 0
-        self.q.put((key, wavs, reason))
-        self.get_logger().info('[QUEUE] %s -> %s' % (reason, wavs))
-
-    def _run(self):
-        while True:
-            key, wavs, reason = self.q.get()
-            for w in wavs + ([self.room_audio] if self.room_audio else []):
-                path = os.path.join(AUDIO_DIR, w)
-                if not os.path.isfile(path):
-                    self.get_logger().warn('缺少音频 %s' % path)
-                    continue
+    def observe(self, source, labels, stamp):
+        with self.lock:
+            ready = self.state.observe(source, labels, stamp, time.monotonic())
+            for key, generation in ready:
+                wavs = (QR_TEXT_MAP.get(key.split(':',1)[1], []) if source == 'qr'
+                        else [ITEM_AUDIO[key.split(':',1)[1]]])
                 try:
-                    subprocess.run(['aplay', '-q', path], timeout=15, check=False)
-                except Exception as exc:  # noqa: BLE001
-                    self.get_logger().warn('播放失败 %s: %s' % (w, exc))
-            self.get_logger().info('[SPOKEN] %s' % reason)
+                    self.q.put_nowait((key, generation, wavs))
+                    self.get_logger().info('[QUEUE] %s generation=%d' % (key,generation))
+                except queue.Full: self.get_logger().warning('[DROP] audio queue full')
+
+    def on_json(self, msg):
+        try:
+            data = json.loads(msg.data)
+            stamp = json_stamp(data, self.get_clock().now().nanoseconds/1e9)
+            if data.get('detected') is False or data.get('status','ok') != 'ok':
+                self.clear('yolo','no_detection'); return
+            rows = data.get('detections')
+            if rows is None: rows = [data]
+            labels = []
+            for row in rows:
+                score, box = float(row['score']), row['bbox_xyxy']
+                if (not math.isfinite(score) or not 0 <= score <= 1 or len(box) != 4
+                        or not all(math.isfinite(float(x)) for x in box)
+                        or box[2] <= box[0] or box[3] <= box[1]):
+                    raise ValueError('invalid detection')
+                if row['label'] in ITEM_AUDIO and score >= self.args.min_score:
+                    labels.append(row['label'])
+            self.observe('yolo', labels, stamp)
+        except (ValueError, KeyError, TypeError, OverflowError):
+            self.clear('yolo','invalid_or_stale_json')
+
+    def on_qr(self, msg):
+        match = re.fullmatch(r'qr=([01])(?:,text=(.*))?',msg.data.strip())
+        if not match: return
+        label = match.group(2)
+        self.seq += 1
+        self.observe('qr', [label] if match.group(1)=='1' and label in QR_TEXT_MAP else [], self.seq)
+
+    def on_legacy(self, msg):
+        if re.search(r'detected\s*=\s*0',msg.data): self.clear('yolo','legacy_negative')
+
+    def valid(self, key, generation):
+        with self.lock: return self.state.valid(key,generation,time.monotonic())
+
+    def run_audio(self):
+        while not self.stop.is_set():
+            try: key, generation, wavs = self.q.get(timeout=0.1)
+            except queue.Empty: continue
+            if not self.valid(key,generation):
+                self.get_logger().info('[DROP] stale queued %s' % key); continue
+            if self.args.room: wavs = wavs + [self.args.room+'.wav']
+            success = True
+            for name in wavs:
+                if not self.valid(key,generation): success=False; break
+                try:
+                    path = os.path.join(AUDIO_DIR,name)
+                    with wave.open(path) as w:
+                        if w.getnframes() <= 0: raise ValueError('empty WAV')
+                    command = ['aplay','-q']
+                    if self.args.device: command += ['-D',self.args.device]
+                    with subprocess.Popen(command+[path], stderr=subprocess.PIPE) as proc:
+                        deadline = time.monotonic()+15
+                        while proc.poll() is None:
+                            if (self.stop.wait(0.05) or not self.valid(key,generation)
+                                    or time.monotonic() > deadline):
+                                proc.terminate()
+                                try: proc.wait(timeout=1)
+                                except subprocess.TimeoutExpired: proc.kill(); proc.wait()
+                                success=False; break
+                        err = proc.communicate()[1].decode(errors='replace')
+                        if proc.returncode != 0: raise RuntimeError(err or 'aplay failed')
+                except Exception as exc:
+                    success=False
+                    self.get_logger().warning('[PLAY_FAILED] %s %s' % (key,exc)); break
+            if success:
+                with self.lock: self.state.played(key,time.monotonic())
+                self.get_logger().info('[SPOKEN] %s (aplay exit=0; audibility unverified)' % key)
+            else: self.get_logger().info('[CANCELLED_AUDIO] %s' % key)
+
+    def destroy_node(self):
+        self.stop.set(); self.worker.join(timeout=2)
+        return super().destroy_node()
 
 
 def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument('--room', default='room1')
-    args = ap.parse_args()
-    rclpy.init()
-    node = Announcer(args.room)
-    try:
-        rclpy.spin(node)
-    except KeyboardInterrupt:
-        pass
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--room',default='',choices=['','room1','room2','room3','room4'])
+    parser.add_argument('--device',default='')
+    parser.add_argument('--min-score',type=float,default=0.55)
+    args = parser.parse_args()
+    if not 0 <= args.min_score <= 1: parser.error('min-score must be within [0,1]')
+    rclpy.init(); node = Announcer(args)
+    try: rclpy.spin(node)
+    except KeyboardInterrupt: pass
     finally:
         node.destroy_node()
-        rclpy.shutdown()
+        if rclpy.ok(): rclpy.shutdown()
 
 
-if __name__ == '__main__':
-    main()
+if __name__ == '__main__': main()

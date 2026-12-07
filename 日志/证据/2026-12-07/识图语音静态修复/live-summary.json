@@ -1,0 +1,15 @@
+{
+  "messages": 107,
+  "unique_stamps": 107,
+  "unique_outputs": 107,
+  "positive": 0,
+  "max_age_s": 0.19867253303527832,
+  "nodes": [
+    "camera",
+    "static_vision_observer",
+    "yolo_bpu_node",
+    "_ros2cli_daemon_10_a2226fb900154bc08ff55ce0c91615ff"
+  ],
+  "motor_subscribers": 0,
+  "frame_saved": true
+}

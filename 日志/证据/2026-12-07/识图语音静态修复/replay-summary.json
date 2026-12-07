@@ -1,0 +1,59 @@
+{
+  "banana_present": {
+    "messages": 75,
+    "positives": 75,
+    "labels": [
+      "banana"
+    ],
+    "statuses": [
+      "ok"
+    ]
+  },
+  "banana_return": {
+    "messages": 37,
+    "positives": 37,
+    "labels": [
+      "banana"
+    ],
+    "statuses": [
+      "ok"
+    ]
+  },
+  "blank": {
+    "messages": 19,
+    "positives": 1,
+    "labels": [
+      "None",
+      "banana"
+    ],
+    "statuses": [
+      "ok"
+    ]
+  },
+  "camera_stopped": {
+    "messages": 2,
+    "positives": 1,
+    "labels": [
+      "None",
+      "banana"
+    ],
+    "statuses": [
+      "image_stale",
+      "ok"
+    ]
+  },
+  "stale_json": {
+    "messages": 17,
+    "positives": 0,
+    "labels": [
+      "None",
+      "banana"
+    ],
+    "statuses": [
+      "image_stale",
+      "injected",
+      "ok"
+    ]
+  },
+  "announcer_log": "[INFO] [1796655857.105913885] [target_announcer]: v3 JSON freshness=0.5s confirm=3 queue=4 room=\n[INFO] [1796655859.169281120] [target_announcer]: [QUEUE] yolo:banana generation=1\n[INFO] [1796655861.096264057] [target_announcer]: [SPOKEN] yolo:banana (aplay exit=0; audibility unverified)\n[INFO] [1796655866.959638266] [target_announcer]: [CLEAR] no_detection ['yolo:banana']\n[INFO] [1796655874.590152152] [target_announcer]: [QUEUE] yolo:banana generation=2\n[INFO] [1796655876.520982935] [target_announcer]: [SPOKEN] yolo:banana (aplay exit=0; audibility unverified)\n[INFO] [1796655878.658692719] [target_announcer]: [CLEAR] invalid_or_stale_json ['yolo:banana']\n"
+}

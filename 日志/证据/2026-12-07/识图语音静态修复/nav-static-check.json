@@ -1,0 +1,13 @@
+{
+  "launch": "/home/wheeltec/wheeltec_ros2/install/wheeltec_nav2/share/wheeltec_nav2/launch/wheeltec_nav2.launch.py",
+  "default_waypoint_cycle": false,
+  "installed_params": {
+    "rotate_to_heading_angular_vel": 0.6,
+    "vx_max": 0.2,
+    "vx_min": -0.2,
+    "wz_max": 0.6
+  },
+  "build_only": true,
+  "navigation_launched": false,
+  "actual_speed_test": false
+}

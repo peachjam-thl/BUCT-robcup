@@ -1,0 +1,16 @@
+[
+  {
+    "text": "语音测试成功，这是第一句话",
+    "exit": 1,
+    "error11212": true,
+    "false_done": false,
+    "new_wav_files": 0
+  },
+  {
+    "text": "已经找到香蕉，这是第二句话",
+    "exit": 1,
+    "error11212": true,
+    "false_done": false,
+    "new_wav_files": 0
+  }
+]

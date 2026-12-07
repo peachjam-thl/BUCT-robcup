@@ -1,0 +1,12 @@
+[INFO] [1796655933.963292952] [target_announcer]: v3 JSON freshness=0.5s confirm=3 queue=4 room=
+[INFO] [1796655934.084901534] [target_announcer]: [QUEUE] yolo:banana generation=1
+[INFO] [1796655936.025180922] [target_announcer]: [SPOKEN] yolo:banana (aplay exit=0; audibility unverified)
+[INFO] [1796655958.964042130] [target_announcer]: [CLEAR] no_detection ['yolo:banana']
+[INFO] [1796655959.488958755] [target_announcer]: [QUEUE] yolo:cup generation=2
+[INFO] [1796655959.491287893] [target_announcer]: [QUEUE] yolo:book generation=3
+[INFO] [1796655959.493552322] [target_announcer]: [QUEUE] yolo:apple generation=4
+[INFO] [1796655959.992929181] [target_announcer]: [EXPIRED] 清空 ['yolo:cup', 'yolo:book', 'yolo:apple']
+[INFO] [1796655960.220841427] [target_announcer]: [CANCELLED_AUDIO] yolo:cup
+[INFO] [1796655960.223879360] [target_announcer]: [DROP] stale queued yolo:book
+[INFO] [1796655960.226734292] [target_announcer]: [DROP] stale queued yolo:apple
+[INFO] [1796655961.427957599] [target_announcer]: [CLEAR] invalid_or_stale_json ['yolo:bottle']

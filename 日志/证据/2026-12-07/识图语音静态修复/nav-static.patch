@@ -1,0 +1,52 @@
+--- before/launch/wheeltec_nav2.launch.py
++++ after/launch/wheeltec_nav2.launch.py
+@@ -5,6 +5,7 @@
+ from launch.actions import DeclareLaunchArgument, IncludeLaunchDescription
+ from launch.launch_description_sources import PythonLaunchDescriptionSource
+ from launch.substitutions import LaunchConfiguration
++from launch.conditions import IfCondition
+ 
+ def generate_launch_description():
+     use_sim_time = LaunchConfiguration('use_sim_time', default='false')
+@@ -33,6 +34,8 @@
+ 
+ 
+     return LaunchDescription([
++        DeclareLaunchArgument('enable_waypoint_cycle', default_value='false',
++                              description='Explicit opt-in to clicked-point auto-navigation'),
+         DeclareLaunchArgument(
+             'map',
+             default_value=map_file,
+@@ -43,6 +46,7 @@
+             default_value=param_file,
+             description='Full path to param file to load'),
+         Node(
++            condition=IfCondition(LaunchConfiguration('enable_waypoint_cycle')),
+             name='waypoint_cycle',
+             package='nav2_waypoint_cycle',
+             executable='nav2_waypoint_cycle',
+--- before/param/wheeltec_params/param_mini_mec.yaml
++++ after/param/wheeltec_params/param_mini_mec.yaml
+@@ -118,7 +118,7 @@
+       primary_controller: "nav2_mppi_controller::MPPIController" #MPPI控制器
+       angular_dist_threshold: 0.785
+       forward_sampling_distance: 0.5
+-      rotate_to_heading_angular_vel: 1.8
++      rotate_to_heading_angular_vel: 0.6
+       max_angular_accel: 3.2
+       simulate_ahead_time: 1.0
+       rotate_to_goal_heading: True
+@@ -129,10 +129,10 @@
+       vx_std: 0.2       #Vx 的抽样标准差
+       vy_std: 0.2   #Vy 的抽样标准差
+       wz_std: 0.4       #Wz（角速度）的抽样标准差
+-      vx_max: 0.8       #目标最大前进速度（米/秒）
+-      vx_min: -0.5      #目标最大反向速度（米/秒）
++      vx_max: 0.20       #目标最大前进速度（米/秒）
++      vx_min: -0.20      #目标最大反向速度（米/秒）
+       vy_max: 0.02     #如果使用Omni运动模型，目标最大横向速度（m/s）
+-      wz_max: 2.0       #最大旋转速度（弧度/秒）
++      wz_max: 0.6       #最大旋转速度（弧度/秒）
+       ax_max: 1.5
+       ax_min: -1.5
+       ay_max: 0.0

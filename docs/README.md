@@ -2,7 +2,7 @@
 
 [返回项目首页](../README.md) · [最新日志](../日志/2026-12-07.md) · [日志时间线](../日志/README.md)
 
-更新至2026-12-07；实测基线截至11月30日，最新计划按11日答辩、13日比赛安排。本页按主题集中资料清单；历史记录保留原实验条件，操作前以最新日志和实际节点为准。
+更新至2026-12-07；新增静态识图/播报回归，导航保留历史基线。日程为11日答辩、13日比赛；历史记录保留原条件，操作前以最新日志和实际节点为准。
 
 ## 项目计划与验收
 
@@ -32,6 +32,11 @@
 | [docs/二维码识别与播报.md](../docs/二维码识别与播报.md) | 二维码解码 + 中文播报：真实相机实测、尺寸约束（码宽≥150 px）、播报去重规则 |
 | [tools/qr_detector.py](../tools/qr_detector.py) | 二维码检测：原图→补白边→定位裁剪放大三级解码，发 `/qr_result`（含 `qr=0` 清旧） |
 | [tools/target_announcer.py](../tools/target_announcer.py) | 播报节点：连续确认、一次出现只播一次、异步队列 `aplay` 预生成中文 |
+| [tools/detection_state.py](../tools/detection_state.py) | 纯Python目标生命周期：不同stamp确认、过期、队列代次与冷却 |
+| [tools/msc_tts_probe.py](../tools/msc_tts_probe.py) | 现有MSC离线库诊断；错误退出、不留伪WAV、不改授权，当前11212资源过期 |
+| [check_detection_state.py](../tests/check_detection_state.py) | 离线回归：重复/倒序stamp、过期、旧队列和冷却 |
+| [probe_yolo_runtime.py](../tests/probe_yolo_runtime.py) | 板端独立进程黑/白/黑对照，不运行ROS或运动 |
+| [probe_announcer_ros.py](../tests/probe_announcer_ros.py) | 域111隔离注入JSON，验证25秒去重、断流清空与队列取消；会调用指定声卡 |
 
 ## 厂商标准操作整理
 
