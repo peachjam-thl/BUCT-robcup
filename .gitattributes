@@ -10,3 +10,6 @@ LICENSE text eol=lf
 
 # Preserve the exact bytes of archived D3 probe CSV evidence (original CRLF).
 日志/证据/2026-11-18/d3-*.csv -text whitespace=cr-at-eol
+
+# 保留域112 USB复跑日志的原始字节：sha256 就是与车端逐字节一致的证据。
+日志/证据/2026-12-08/固定语句任务播报/域112_USB复跑/*.log -text

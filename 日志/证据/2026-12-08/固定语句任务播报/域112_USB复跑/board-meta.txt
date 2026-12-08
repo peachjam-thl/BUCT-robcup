@@ -1,0 +1,46 @@
+域112 USB 声卡复跑：车端元数据（2026-12-08 11:37—11:38，Asia/Shanghai）
+
+运行方式
+  scp tests/probe_task_announcer_ros.py -> /home/wheeltec/tools/probe_task_announcer_ros.py
+  ssh ... 'bash /tmp/board_run_probe.sh'
+  脚本内容：export ROS_DOMAIN_ID=112; source /opt/ros/humble/setup.bash;
+            source ~/wheeltec_ros2/install/setup.bash;
+            python3 ~/tools/probe_task_announcer_ros.py --device plughw:CARD=Device,DEV=0 --output <dir>
+
+车端输出目录
+  /home/wheeltec/ros_field_logs/task_probe_usb_20261208_113722/
+    injected-events.json   11309 B  sha256 4451bf7b1c9e046aa07824c69453bf360dad46120c5456bed0670f6282f15b33
+    task-announcer.log     14510 B  sha256 ab1dbad214d8ba8b38cf62d0901b1149da3c211bcddc76c5a5027c3dfb10d83c（108 行）
+    task-summary.json        904 B  pass=true
+
+本地副本一致性
+  本目录 task-announcer.log 的 SHA256 与车端完全相同（ab1dbad2…），108 行，逐字节一致。
+
+探针版本核对
+  车端 /home/wheeltec/tools/probe_task_announcer_ros.py
+    99b76bab51c003d9307ed8ba16395b1e3ff3acbdad64d16bead1cc2eb08f7125  ← 修复后版本（本次 scp 上传后核对）
+    旧版 6e3b3b639b29cb79428cfcb1bca244e076925d899eaeb9b981f8a4a881c4b23d 已替换
+  车端 6 个产品脚本哈希与本机一致，未改动
+    target_announcer.py      89efcd1710b940e41c7708aa2a7d5847328ad7e10316dca447d89db1e972daac
+    task_state.py            3bd80426feccfee92820962b25cfec9a6cccf636cb28b19cab131e94f6bb5aa3
+
+声卡（运行前 aplay -l 现查）
+  card 1: duplexaudio [duplex-audio], device 0: i2s0-(null) ES8326 HiFi-0   ← 板载，用户此前表示听不见
+  card 2: Device [USB Audio Device], device 0: USB Audio                   ← 本次使用 plughw:CARD=Device,DEV=0
+
+日志计数（grep -c）
+  [PLAY]            22
+  [SPOKEN]           8
+  [CANCELLED_AUDIO]  9
+  [TASK_REJECT]      4
+  [PLAY_FAILED]      0
+  [AUDIO_MISSING]    0
+
+收尾
+  运行前后均无 target_announcer / probe_task_announcer / aplay 残留进程（pgrep 为空）
+  车端 /tmp/board_run_probe.sh 已删除
+  本机未残留任何车端进程；SSH 会话已退出
+  未启动相机、底盘、导航或整车 launch；未发布运动命令；只在 ROS_DOMAIN_ID=112 注入
+
+未验证
+  没有人在车旁听，"aplay exit=0" 不等于可听；本次不构成听审结论。
