@@ -1,0 +1,14 @@
+{
+  "target_announcer.py": "89efcd1710b940e41c7708aa2a7d5847328ad7e10316dca447d89db1e972daac",
+  "detection_state.py": "251f6d628ffa49f7316c51a2419cc3bdc2ed8b630727912a607e0de2000a8fa9",
+  "yolo_frame.py": "94f62caca1f0e1ab7098eef4b07b27681d9739180d3575d02e3e0c3dcb5704fc",
+  "task_state.py": "3bd80426feccfee92820962b25cfec9a6cccf636cb28b19cab131e94f6bb5aa3",
+  "playback_queue.py": "109cf724c664f356cab98c99e58eaf87340e2a55d43a0104946a403c3120daea",
+  "publish_task_event.py": "de6b5e8feffa66211aadd59e3122f85d53f6a50e212b4dbbbb12548cede037d3",
+  "probe_task_announcer_ros.py": "6e3b3b639b29cb79428cfcb1bca244e076925d899eaeb9b981f8a4a881c4b23d",
+  "position_unknown.wav": "783168a02c982e1ccf125a1fbecd985a05ba5412e5c312fba6d7f4f5f6ce534d",
+  "search_not_found.wav": "8e59768ada51c6a3bc3ba9fe3b496cd1612a158af87e8a030d1a10e128dec848",
+  "search_start.wav": "9d88766e8c70f18137b483c454eafec95db931c62c4e909c147a0d569689527b",
+  "target_found.wav": "91d1e0726cba3284a4cb082ba6641f78faa8d5c78269099f7f4596d15aa4c1ae",
+  "task_cancelled.wav": "fbc4812854c5f058148ae358679a316903c6ee2c14b94a13fc1b8a80ffd125ba"
+}

@@ -1,0 +1,14 @@
+{
+  "probe-7": {
+    "old_audio_stopped_before_cancel_play": true,
+    "no_old_tail_after_cancel": true,
+    "cancel_log_to_interrupted_ms": 44.7
+  },
+  "probe-8": {
+    "old_audio_stopped_before_cancel_play": true,
+    "no_old_tail_after_cancel": true,
+    "cancel_log_to_interrupted_ms": 56.0
+  },
+  "original_13_unchanged": true,
+  "scope": "Log timing only, not acoustic latency; no hard realtime 50ms claim"
+}

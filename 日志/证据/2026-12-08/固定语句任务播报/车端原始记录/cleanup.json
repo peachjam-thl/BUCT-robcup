@@ -1,0 +1,12 @@
+{
+  "domain": 112,
+  "nodes": [
+    [
+      "task_cleanup_readonly",
+      "/"
+    ]
+  ],
+  "cmd_vel_publishers": 0,
+  "task_subscribers": 0,
+  "remaining_audio_or_probe_processes": []
+}

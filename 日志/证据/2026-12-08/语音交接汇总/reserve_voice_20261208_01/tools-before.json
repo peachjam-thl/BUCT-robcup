@@ -1,0 +1,15 @@
+{
+  "probe_task_announcer_ros.py": "6e3b3b639b29cb79428cfcb1bca244e076925d899eaeb9b981f8a4a881c4b23d",
+  "task_state.py": "3bd80426feccfee92820962b25cfec9a6cccf636cb28b19cab131e94f6bb5aa3",
+  "yolo_bpu_detector_rgb.py": "2c8f5bead3a1971d3bf574f23819456bbfc7bf8b96ec0ac30e4079cebf971552",
+  "yolo_bpu_node_rgb.py": "e2586d1fc9e6b6fdd6c8aec48846c0e60ec842e99b35a080f35b5267b324fea6",
+  "yolo_frame.py": "94f62caca1f0e1ab7098eef4b07b27681d9739180d3575d02e3e0c3dcb5704fc",
+  "localization_check.py": "3a5d4e44e49bf03bf55a34b17f2132ce6d65eedb10e4c978c88966b3734ae86d",
+  "playback_queue.py": "109cf724c664f356cab98c99e58eaf87340e2a55d43a0104946a403c3120daea",
+  "msc_tts_probe.py": "942022962ffa914608da77bf245a94e93f511a60b83c28106aca43a4a33ecafa",
+  "detection_state.py": "251f6d628ffa49f7316c51a2419cc3bdc2ed8b630727912a607e0de2000a8fa9",
+  "qr_detector.py": "0ae5503345cffcefcdab7304202cbe9bf3fc5cbd708ceba15fed519fb7813a9a",
+  "publish_task_event.py": "de6b5e8feffa66211aadd59e3122f85d53f6a50e212b4dbbbb12548cede037d3",
+  "target_announcer.py": "89efcd1710b940e41c7708aa2a7d5847328ad7e10316dca447d89db1e972daac",
+  "map_relocalize.py": "2dbfc2951da59bcf661e5a362046f631094dd092e03b8483dbf7ec18b1c98a90"
+}

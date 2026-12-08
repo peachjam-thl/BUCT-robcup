@@ -1,0 +1,5 @@
+Simple mixer control 'HPL',0
+  Capabilities: pvolume pvolume-joined
+  Playback channels: Mono
+  Limits: Playback 0 - 191
+  Mono: Playback 172 [90%] [-9.50dB]

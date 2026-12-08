@@ -1,0 +1,30 @@
+# 本轮源码与测试脚本 SHA256（电脑侧，未部署）
+
+采集时间：2026-12-07 深夜；基线提交 b1697d6。用途：下车部署后核对本地与车端是否同一份字节。
+`detection_state.py`、`check_detection_state.py` 本轮未改动，列出以便与车端既有文件比对。
+
+## tools/
+
+```
+251f6d628ffa49f7316c51a2419cc3bdc2ed8b630727912a607e0de2000a8fa9  detection_state.py        本轮未改
+89efcd1710b940e41c7708aa2a7d5847328ad7e10316dca447d89db1e972daac  target_announcer.py       改：--mode detect|task、--demo-room/--demo-location、--audio-dir、--gap、--search-timeout
+94f62caca1f0e1ab7098eef4b07b27681d9739180d3575d02e3e0c3dcb5704fc  yolo_frame.py             新增：两模式共用帧校验
+3bd80426feccfee92820962b25cfec9a6cccf636cb28b19cab131e94f6bb5aa3  task_state.py             新增：任务状态机
+109cf724c664f356cab98c99e58eaf87340e2a55d43a0104946a403c3120daea  playback_queue.py         新增：串行播放队列
+de6b5e8feffa66211aadd59e3122f85d53f6a50e212b4dbbbb12548cede037d3  publish_task_event.py     新增：事件发布工具
+```
+
+## tests/
+
+```
+fb43d1dba6fe071ba9566220f13f07d8c0fe5bb1bfe2b837c5fa7dc934c0c6eb  check_detection_state.py    原有，未改
+6adcee87e53c60a3e050ced0c03df351012f0fcdbb99b94e976afe5bfc1af13f  check_yolo_frame.py         新增
+23c124d4b71a5cd93650fdcd658e8c1586215d3ec83af52f690e7e3589241dbd  check_task_state.py         新增
+29f60be61e7a58785003928f9c4df16d63ff11f2f5f27cc365d0c23be1f061d9  check_playback_queue.py     新增
+49890746572b7559651d6c42ac375511711559e87134ddc8512274c7564b0e30  check_cli_tools.py          新增
+c6e1877e3966db1022888bea40b52d2394e919d8946b9e1040cc2b5f1e227b0f  run_task_offline.py         新增，离线入口
+85628e1e626ec6e393cb0c99a027faadd9d566917554edf09627d5e4fdc97aa3  probe_task_announcer_ros.py 新增，板端探针，本轮未执行
+```
+
+`probe_task_announcer_ros.py` 与 `probe_announcer_ros.py` 都需要板端 ROS 2 与真实声卡，本轮在 Windows 上未运行；
+文件存在不代表已经联调过。

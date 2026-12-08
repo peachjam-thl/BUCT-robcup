@@ -1,0 +1,1 @@
+PASS: 12 probe log checks (actual TaskManager/PlaybackQueue logs; no ROS/audio)

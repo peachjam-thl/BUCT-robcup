@@ -1,0 +1,7 @@
+{
+  "search_start": "开始寻找指定目标。",
+  "target_found": "已经找到目标。",
+  "search_not_found": "本次搜索未找到指定目标。",
+  "task_cancelled": "任务已取消。",
+  "position_unknown": "目标位置尚未确认。"
+}

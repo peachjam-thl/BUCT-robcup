@@ -1,0 +1,48 @@
+{
+  "started_at": "2026-12-07T23:45:57+0800",
+  "python": "3.9.13",
+  "scope": "电脑侧离线，无ROS、无声卡、未部署到小车、未启动车轮/底盘/导航",
+  "cases": [
+    {
+      "case": "detect 状态机回归（原有）",
+      "script": "check_detection_state.py",
+      "returncode": 0,
+      "seconds": 0.06,
+      "stdout": "PASS: duplicate, order, expiry, generation, cooldown, no-target, invalid stamps",
+      "stderr": ""
+    },
+    {
+      "case": "YOLO 帧校验（两模式共用）",
+      "script": "check_yolo_frame.py",
+      "returncode": 0,
+      "seconds": 0.06,
+      "stdout": "PASS: 23 checks (score/stamp/bbox/no-target/legacy payload)",
+      "stderr": ""
+    },
+    {
+      "case": "task 状态机",
+      "script": "check_task_state.py",
+      "returncode": 0,
+      "seconds": 0.08,
+      "stdout": "PASS: 75 checks (task mode state machine, offline)",
+      "stderr": ""
+    },
+    {
+      "case": "播放队列（假播放器）",
+      "script": "check_playback_queue.py",
+      "returncode": 0,
+      "seconds": 1.5,
+      "stdout": "PASS: 45 checks (playback queue, offline fake player)",
+      "stderr": ""
+    },
+    {
+      "case": "命令行与接线（ROS桩）",
+      "script": "check_cli_tools.py",
+      "returncode": 0,
+      "seconds": 0.25,
+      "stdout": "PASS: 45 checks (CLI + wiring, offline stubs)",
+      "stderr": ""
+    }
+  ],
+  "pass": true
+}

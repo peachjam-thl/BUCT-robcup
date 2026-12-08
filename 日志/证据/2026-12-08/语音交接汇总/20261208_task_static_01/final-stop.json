@@ -1,0 +1,9 @@
+{
+  "stopped_own_usb_announcer_pids": [
+    6274
+  ],
+  "remaining_audio_or_probe_processes": [],
+  "user_requested_stop": true,
+  "usb_rerun": "interrupted; not accepted as PASS",
+  "human_hearing": "user confirmed USB target_found audible; full five not confirmed"
+}

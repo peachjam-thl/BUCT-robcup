@@ -1,0 +1,98 @@
+{
+  "pass": true,
+  "count": 17,
+  "destination": "/home/wheeltec/wheeltec_ros2/src/tts_make_ros2/audio/reserve_20261208",
+  "existing_wav_count": 31,
+  "existing_audio_unchanged": true,
+  "tools_unchanged": true,
+  "format_and_hash_match": true,
+  "played_on_robot": false,
+  "human_review": "not performed for these 17 new files",
+  "files": [
+    {
+      "file": "depart_gogogo.wav",
+      "sha256": "67b6826476893d62dadffab86caf3daab6eb4a64dfa3a7ca16e0e3c99064a6d3",
+      "seconds": 3.275
+    },
+    {
+      "file": "arrive_room1_point1.wav",
+      "sha256": "3383de5503d1f3bffb95b9f998f84e68072b9cb34d78c53a1de5bd4fd4d8aea9",
+      "seconds": 5.665
+    },
+    {
+      "file": "arrive_room1_point2.wav",
+      "sha256": "fe0bc12ba691af4f46b48f3de2c7f1bb9ca8eb89e1a86ec3644bc7ec7888d512",
+      "seconds": 5.725
+    },
+    {
+      "file": "arrive_room2_point1.wav",
+      "sha256": "effc08a50ef04a354241ee56dc3e81c097442e3af40ff8163dc94ad11ee710ba",
+      "seconds": 5.695
+    },
+    {
+      "file": "arrive_room2_point2.wav",
+      "sha256": "8e2cbedca1a644b10e4e9614d2bb0e674a5eb5cebf97c7365c05cd4a5568686f",
+      "seconds": 5.76
+    },
+    {
+      "file": "arrive_room3_point1.wav",
+      "sha256": "44c91362e7d8dfb3cb8527c663546cdf109f61b84023e5988460444ec16d8dec",
+      "seconds": 5.73
+    },
+    {
+      "file": "arrive_room3_point2.wav",
+      "sha256": "5b3fd357dd02353ba1a9c6d9fa212d5e01214c46f12fe2bce5ec5c8c5bcfdf36",
+      "seconds": 5.795
+    },
+    {
+      "file": "arrive_room4_point1.wav",
+      "sha256": "11271b53ed87ce61aae6bec9a82931f37c47f54744ac2ee89ae672b0ea9249db",
+      "seconds": 5.705
+    },
+    {
+      "file": "arrive_room4_point2.wav",
+      "sha256": "68003a44a91d780d2c8a74c4b7df6aefc263a4427293c534f0f18699c00aecac",
+      "seconds": 5.765
+    },
+    {
+      "file": "found_keyboard.wav",
+      "sha256": "6c7ef29ea17d733eb20d735ca1f439891cde98cf54dc424033780ba4f57dc990",
+      "seconds": 2.77
+    },
+    {
+      "file": "found_mouse.wav",
+      "sha256": "b83956770aeb4b961bd31ce3195d17f345317800f4e409ee6faa74b8992ffcfc",
+      "seconds": 2.74
+    },
+    {
+      "file": "found_apple.wav",
+      "sha256": "413674f5fe1693735e1fe81810d1d7d04be7392447e0694e99c7ede57a18b638",
+      "seconds": 2.75
+    },
+    {
+      "file": "found_orange.wav",
+      "sha256": "ffa41a8e723b9eae8de705ca2757c060643cf592269d63a624ecbef351ff72d7",
+      "seconds": 2.705
+    },
+    {
+      "file": "found_water_cup.wav",
+      "sha256": "f9e1a1953c246bcf1c9986c96f74809806a8cf06b2598786ed84d32dd3db902d",
+      "seconds": 2.805
+    },
+    {
+      "file": "found_scissors.wav",
+      "sha256": "f423ea9e9230ef83ad299abf37874e39dbe5ceea03034124388091be4891c377",
+      "seconds": 2.72
+    },
+    {
+      "file": "found_book.wav",
+      "sha256": "2ab14570e7b01871e2fd821a1df740365dd04f110beb9ee0e842ceb1d8692764",
+      "seconds": 2.72
+    },
+    {
+      "file": "enter_next_room.wav",
+      "sha256": "064fe17912a91c5527e2ade340af0c862e49241992ffb5904c875b442bc308b6",
+      "seconds": 3.49
+    }
+  ]
+}

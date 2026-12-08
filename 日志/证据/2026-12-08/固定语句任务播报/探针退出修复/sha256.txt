@@ -1,0 +1,26 @@
+# 探针退出清理修复：涉及文件 SHA256（电脑侧，未部署）
+
+采集时间：2026-12-08 11:21 前后。**只有测试工具变了，产品脚本未动。**
+
+## 改动的测试工具
+
+```
+99b76bab51c003d9307ed8ba16395b1e3ff3acbdad64d16bead1cc2eb08f7125  tests/probe_task_announcer_ros.py
+5616e5bfb8af1e18838ed8a7bf350a813255d31c17a047bbec89dffa47352927  tests/check_probe_log.py
+```
+
+## 产品脚本（与 2026-12-07 交接完全一致，未改）
+
+```
+89efcd1710b940e41c7708aa2a7d5847328ad7e10316dca447d89db1e972daac  tools/target_announcer.py
+94f62caca1f0e1ab7098eef4b07b27681d9739180d3575d02e3e0c3dcb5704fc  tools/yolo_frame.py
+3bd80426feccfee92820962b25cfec9a6cccf636cb28b19cab131e94f6bb5aa3  tools/task_state.py
+109cf724c664f356cab98c99e58eaf87340e2a55d43a0104946a403c3120daea  tools/playback_queue.py
+de6b5e8feffa66211aadd59e3122f85d53f6a50e212b4dbbbb12548cede037d3  tools/publish_task_event.py
+251f6d628ffa49f7316c51a2419cc3bdc2ed8b630727912a607e0de2000a8fa9  tools/detection_state.py
+```
+
+注意：车端 `~/tools/probe_task_announcer_ros.py` 是修复前的版本（部署时拷贝，哈希 `6e3b3b63…`，
+见[车端 tools-after.json](../../语音交接汇总/reserve_voice_20261208_01/tools-after.json)）。
+下次上板要**重新 scp 这份探针**，并核对其哈希为 `99b76bab51c003d9307ed8ba16395b1e3ff3acbdad64d16bead1cc2eb08f7125`，
+否则跑到的还是旧清理逻辑。

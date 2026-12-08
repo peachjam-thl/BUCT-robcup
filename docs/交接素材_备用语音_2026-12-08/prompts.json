@@ -1,0 +1,19 @@
+{
+  "depart_gogogo": "小车出发咯，go go go！",
+  "arrive_room1_point1": "小车已经到达一号房间第一个点，开始执行任务。",
+  "arrive_room1_point2": "小车已经到达一号房间第二个点，开始执行任务。",
+  "arrive_room2_point1": "小车已经到达二号房间第一个点，开始执行任务。",
+  "arrive_room2_point2": "小车已经到达二号房间第二个点，开始执行任务。",
+  "arrive_room3_point1": "小车已经到达三号房间第一个点，开始执行任务。",
+  "arrive_room3_point2": "小车已经到达三号房间第二个点，开始执行任务。",
+  "arrive_room4_point1": "小车已经到达四号房间第一个点，开始执行任务。",
+  "arrive_room4_point2": "小车已经到达四号房间第二个点，开始执行任务。",
+  "found_keyboard": "小车已经找到键盘。",
+  "found_mouse": "小车已经找到鼠标。",
+  "found_apple": "小车已经找到苹果。",
+  "found_orange": "小车已经找到橙子。",
+  "found_water_cup": "小车已经找到水杯。",
+  "found_scissors": "小车已经找到剪刀。",
+  "found_book": "小车已经找到书本。",
+  "enter_next_room": "小车开始进入下一个房间。"
+}

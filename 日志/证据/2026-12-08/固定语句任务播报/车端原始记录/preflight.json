@@ -1,0 +1,12 @@
+{
+  "domain": 112,
+  "nodes": [
+    [
+      "task_preflight_readonly",
+      "/"
+    ]
+  ],
+  "cmd_vel_publishers": 0,
+  "task_subscriptions": 0,
+  "detection_publishers": 0
+}

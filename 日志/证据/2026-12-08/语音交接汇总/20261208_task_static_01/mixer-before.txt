@@ -1,0 +1,112 @@
+Simple mixer control 'Playback Polarity',0
+  Capabilities: enum
+  Items: 'Normal' 'R Invert' 'L Invert' 'L + R Invert'
+  Item0: 'Normal'
+Simple mixer control 'ADC',0
+  Capabilities: cvolume
+  Capture channels: Front Left - Front Right
+  Limits: Capture 0 - 255
+  Front Left: Capture 191 [75%] [0.00dB]
+  Front Right: Capture 191 [75%] [0.00dB]
+Simple mixer control 'ADC PGA',0
+  Capabilities: volume
+  Playback channels: Front Left - Front Right
+  Capture channels: Front Left - Front Right
+  Limits: 0 - 5
+  Front Left: 0 [0%] [0.00dB]
+  Front Right: 0 [0%] [0.00dB]
+Simple mixer control 'ADC PGA Gain',0
+  Capabilities: volume volume-joined
+  Playback channels: Mono
+  Capture channels: Mono
+  Limits: 0 - 10
+  Mono: 8 [80%] [24.00dB]
+Simple mixer control 'ADC Ramp Rate',0
+  Capabilities: volume volume-joined
+  Playback channels: Mono
+  Capture channels: Mono
+  Limits: 0 - 15
+  Mono: 0 [0%]
+Simple mixer control 'ALC',0
+  Capabilities: cswitch cswitch-joined
+  Capture channels: Mono
+  Mono: Capture [off]
+Simple mixer control 'ALC Capture Recovery Level',0
+  Capabilities: volume volume-joined
+  Playback channels: Mono
+  Capture channels: Mono
+  Limits: 0 - 4
+  Mono: 0 [0%]
+Simple mixer control 'ALC Capture Target Level',0
+  Capabilities: volume volume-joined
+  Playback channels: Mono
+  Capture channels: Mono
+  Limits: 0 - 15
+  Mono: 0 [0%]
+Simple mixer control 'ALC Capture Winsize',0
+  Capabilities: enum
+  Items: '0.25db/2  LRCK' '0.25db/4  LRCK' '0.25db/8  LRCK' '0.25db/16  LRCK' '0.25db/32  LRCK' '0.25db/64  LRCK' '0.25db/128  LRCK' '0.25db/256  LRCK' '0.25db/512  LRCK' '0.25db/1024  LRCK' '0.25db/2048  LRCK' '0.25db/4096  LRCK' '0.25db/8192  LRCK' '0.25db/16384  LRCK' '0.25db/32768  LRCK' '0.25db/65536  LRCK'
+  Item0: '0.25db/2  LRCK'
+Simple mixer control 'CROSSTALK1',0
+  Capabilities: volume volume-joined
+  Playback channels: Mono
+  Capture channels: Mono
+  Limits: 0 - 31
+  Mono: 10 [32%]
+Simple mixer control 'CROSSTALK2',0
+  Capabilities: volume volume-joined
+  Playback channels: Mono
+  Capture channels: Mono
+  Limits: 0 - 31
+  Mono: 10 [32%]
+Simple mixer control 'DAC',0
+  Capabilities: pvolume pvolume-joined
+  Playback channels: Mono
+  Limits: Playback 0 - 191
+  Mono: Playback 151 [79%] [-20.00dB]
+Simple mixer control 'DAC Ramp Rate',0
+  Capabilities: volume volume-joined
+  Playback channels: Mono
+  Capture channels: Mono
+  Limits: 0 - 15
+  Mono: 0 [0%]
+Simple mixer control 'DRC Recovery Level',0
+  Capabilities: volume volume-joined
+  Playback channels: Mono
+  Capture channels: Mono
+  Limits: 0 - 4
+  Mono: 0 [0%]
+Simple mixer control 'DRC Target Level',0
+  Capabilities: volume volume-joined
+  Playback channels: Mono
+  Capture channels: Mono
+  Limits: 0 - 15
+  Mono: 0 [0%]
+Simple mixer control 'DRC Winsize',0
+  Capabilities: enum
+  Items: '0.25db/2  LRCK' '0.25db/4  LRCK' '0.25db/8  LRCK' '0.25db/16  LRCK' '0.25db/32  LRCK' '0.25db/64  LRCK' '0.25db/128  LRCK' '0.25db/256  LRCK' '0.25db/512  LRCK' '0.25db/1024  LRCK' '0.25db/2048  LRCK' '0.25db/4096  LRCK' '0.25db/8192  LRCK' '0.25db/16384  LRCK' '0.25db/32768  LRCK' '0.25db/65536  LRCK'
+  Item0: '0.25db/2  LRCK'
+Simple mixer control 'HPL',0
+  Capabilities: pvolume pvolume-joined
+  Playback channels: Mono
+  Limits: Playback 0 - 191
+  Mono: Playback 151 [79%] [-20.00dB]
+Simple mixer control 'HPR',0
+  Capabilities: pvolume pvolume-joined
+  Playback channels: Mono
+  Limits: Playback 0 - 191
+  Mono: Playback 191 [100%] [0.00dB]
+Simple mixer control 'HPVol SPKVol',0
+  Capabilities: enum
+  Items: 'HPVOL: HPL+HPL, SPKVOL: HPL+HPL' 'HPVOL: HPL+HPR, SPKVOL: HPL+HPR' 'HPVOL: HPL+HPL, SPKVOL: SPKL+SPKR' 'HPVOL: HPL+HPR, SPKVOL: SPKL+SPKR'
+  Item0: 'HPVOL: HPL+HPL, SPKVOL: HPL+HPL'
+Simple mixer control 'SPKL',0
+  Capabilities: pvolume pvolume-joined
+  Playback channels: Mono
+  Limits: Playback 0 - 191
+  Mono: Playback 191 [100%] [0.00dB]
+Simple mixer control 'SPKR',0
+  Capabilities: pvolume pvolume-joined
+  Playback channels: Mono
+  Limits: Playback 0 - 191
+  Mono: Playback 191 [100%] [0.00dB]

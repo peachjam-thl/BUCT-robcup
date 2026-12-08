@@ -1,0 +1,8 @@
+{
+  "source": "SSH final-stop.json output captured at user-requested stop",
+  "stopped_own_usb_announcer_pids": [6274],
+  "remaining_audio_or_probe_processes": [],
+  "user_requested_stop": true,
+  "usb_rerun": "interrupted; not accepted as PASS",
+  "human_hearing": "USB target_found confirmed audible; full five not confirmed"
+}

@@ -1,0 +1,2 @@
+0	alsa_output.platform-snd0.stereo-fallback	module-alsa-card.c	s16le 2ch 44100Hz	SUSPENDED
+1	alsa_output.usb-C-Media_Electronics_Inc._USB_Audio_Device-00.analog-stereo	module-alsa-card.c	s16le 2ch 44100Hz	SUSPENDED

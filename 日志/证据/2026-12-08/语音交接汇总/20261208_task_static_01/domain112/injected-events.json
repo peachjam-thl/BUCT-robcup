@@ -1,0 +1,588 @@
+{
+  "simulated": true,
+  "note": "模拟注入，不是真实物品识别，也不代表物理听音通过",
+  "frames": [
+    {
+      "tag": "probe-1-under-confirm",
+      "payload": {
+        "simulated": true,
+        "stamp": {
+          "sec": 1796698747,
+          "nanosec": 354378731
+        },
+        "detections": [
+          {
+            "label": "banana",
+            "score": 0.9,
+            "bbox_xyxy": [
+              10,
+              20,
+              60,
+              90
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "tag": "probe-1-under-confirm",
+      "payload": {
+        "simulated": true,
+        "stamp": {
+          "sec": 1796698747,
+          "nanosec": 463360922
+        },
+        "detections": [
+          {
+            "label": "banana",
+            "score": 0.9,
+            "bbox_xyxy": [
+              10,
+              20,
+              60,
+              90
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "tag": "probe-2-wrong-label",
+      "payload": {
+        "simulated": true,
+        "stamp": {
+          "sec": 1796698752,
+          "nanosec": 380036447
+        },
+        "detections": [
+          {
+            "label": "apple",
+            "score": 0.9,
+            "bbox_xyxy": [
+              10,
+              20,
+              60,
+              90
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "tag": "probe-2-wrong-label",
+      "payload": {
+        "simulated": true,
+        "stamp": {
+          "sec": 1796698752,
+          "nanosec": 510644822
+        },
+        "detections": [
+          {
+            "label": "apple",
+            "score": 0.9,
+            "bbox_xyxy": [
+              10,
+              20,
+              60,
+              90
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "tag": "probe-2-wrong-label",
+      "payload": {
+        "simulated": true,
+        "stamp": {
+          "sec": 1796698752,
+          "nanosec": 641370740
+        },
+        "detections": [
+          {
+            "label": "apple",
+            "score": 0.9,
+            "bbox_xyxy": [
+              10,
+              20,
+              60,
+              90
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "tag": "probe-3-duplicate-stamp",
+      "payload": {
+        "simulated": true,
+        "stamp": {
+          "sec": 1796698753,
+          "nanosec": 174761482
+        },
+        "detections": [
+          {
+            "label": "banana",
+            "score": 0.9,
+            "bbox_xyxy": [
+              10,
+              20,
+              60,
+              90
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "tag": "probe-3-duplicate-stamp",
+      "payload": {
+        "simulated": true,
+        "stamp": {
+          "sec": 1796698753,
+          "nanosec": 174761482
+        },
+        "detections": [
+          {
+            "label": "banana",
+            "score": 0.9,
+            "bbox_xyxy": [
+              10,
+              20,
+              60,
+              90
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "tag": "probe-3-duplicate-stamp",
+      "payload": {
+        "simulated": true,
+        "stamp": {
+          "sec": 1796698753,
+          "nanosec": 174761482
+        },
+        "detections": [
+          {
+            "label": "banana",
+            "score": 0.9,
+            "bbox_xyxy": [
+              10,
+              20,
+              60,
+              90
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "tag": "probe-3-stale-stamp",
+      "payload": {
+        "simulated": true,
+        "stamp": {
+          "sec": 1796698752,
+          "nanosec": 568060070
+        },
+        "detections": [
+          {
+            "label": "banana",
+            "score": 0.9,
+            "bbox_xyxy": [
+              10,
+              20,
+              60,
+              90
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "tag": "probe-3-future-stamp",
+      "payload": {
+        "simulated": true,
+        "stamp": {
+          "sec": 1796698754,
+          "nanosec": 699107904
+        },
+        "detections": [
+          {
+            "label": "banana",
+            "score": 0.9,
+            "bbox_xyxy": [
+              10,
+              20,
+              60,
+              90
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "tag": "probe-3-low-score",
+      "payload": {
+        "simulated": true,
+        "stamp": {
+          "sec": 1796698753,
+          "nanosec": 830524073
+        },
+        "detections": [
+          {
+            "label": "banana",
+            "score": 0.3,
+            "bbox_xyxy": [
+              10,
+              20,
+              60,
+              90
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "tag": "probe-4-correct",
+      "payload": {
+        "simulated": true,
+        "stamp": {
+          "sec": 1796698754,
+          "nanosec": 548274632
+        },
+        "detections": [
+          {
+            "label": "cup",
+            "score": 0.9,
+            "bbox_xyxy": [
+              10,
+              20,
+              60,
+              90
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "tag": "probe-4-correct",
+      "payload": {
+        "simulated": true,
+        "stamp": {
+          "sec": 1796698754,
+          "nanosec": 678860673
+        },
+        "detections": [
+          {
+            "label": "cup",
+            "score": 0.9,
+            "bbox_xyxy": [
+              10,
+              20,
+              60,
+              90
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "tag": "probe-4-correct",
+      "payload": {
+        "simulated": true,
+        "stamp": {
+          "sec": 1796698754,
+          "nanosec": 808405128
+        },
+        "detections": [
+          {
+            "label": "cup",
+            "score": 0.9,
+            "bbox_xyxy": [
+              10,
+              20,
+              60,
+              90
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "tag": "probe-4-disappeared-after-found",
+      "payload": {
+        "simulated": true,
+        "stamp": {
+          "sec": 1796698762,
+          "nanosec": 943880234
+        },
+        "detections": [],
+        "detected": false
+      }
+    },
+    {
+      "tag": "probe-5-frame-1",
+      "payload": {
+        "simulated": true,
+        "stamp": {
+          "sec": 1796698763,
+          "nanosec": 356493611
+        },
+        "detections": [
+          {
+            "label": "book",
+            "score": 0.9,
+            "bbox_xyxy": [
+              10,
+              20,
+              60,
+              90
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "tag": "probe-5-frame-2",
+      "payload": {
+        "simulated": true,
+        "stamp": {
+          "sec": 1796698763,
+          "nanosec": 486809855
+        },
+        "detections": [
+          {
+            "label": "book",
+            "score": 0.9,
+            "bbox_xyxy": [
+              10,
+              20,
+              60,
+              90
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "tag": "probe-5-no-detection",
+      "payload": {
+        "simulated": true,
+        "stamp": {
+          "sec": 1796698763,
+          "nanosec": 617135099
+        },
+        "detections": [],
+        "detected": false
+      }
+    },
+    {
+      "tag": "probe-8-correct",
+      "payload": {
+        "simulated": true,
+        "stamp": {
+          "sec": 1796698780,
+          "nanosec": 156211742
+        },
+        "detections": [
+          {
+            "label": "mouse",
+            "score": 0.9,
+            "bbox_xyxy": [
+              10,
+              20,
+              60,
+              90
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "tag": "probe-8-correct",
+      "payload": {
+        "simulated": true,
+        "stamp": {
+          "sec": 1796698780,
+          "nanosec": 286135226
+        },
+        "detections": [
+          {
+            "label": "mouse",
+            "score": 0.9,
+            "bbox_xyxy": [
+              10,
+              20,
+              60,
+              90
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "tag": "probe-8-correct",
+      "payload": {
+        "simulated": true,
+        "stamp": {
+          "sec": 1796698780,
+          "nanosec": 416085336
+        },
+        "detections": [
+          {
+            "label": "mouse",
+            "score": 0.9,
+            "bbox_xyxy": [
+              10,
+              20,
+              60,
+              90
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "tag": "probe-10-delayed-a-frame",
+      "payload": {
+        "simulated": true,
+        "stamp": {
+          "sec": 1796698787,
+          "nanosec": 276599284
+        },
+        "detections": [
+          {
+            "label": "teacup",
+            "score": 0.9,
+            "bbox_xyxy": [
+              10,
+              20,
+              60,
+              90
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "events": [
+    {
+      "event": "start",
+      "task_id": "probe-1",
+      "target_label": "banana"
+    },
+    {
+      "event": "start",
+      "task_id": "probe-1",
+      "target_label": "banana"
+    },
+    {
+      "event": "start",
+      "task_id": "probe-2",
+      "target_label": "banana"
+    },
+    {
+      "event": "start",
+      "task_id": "probe-3",
+      "target_label": "banana"
+    },
+    {
+      "event": "start",
+      "task_id": "probe-4",
+      "target_label": "cup"
+    },
+    {
+      "event": "search_finished",
+      "task_id": "probe-4",
+      "reason": "exhausted"
+    },
+    {
+      "event": "start",
+      "task_id": "probe-5",
+      "target_label": "book"
+    },
+    {
+      "event": "search_finished",
+      "task_id": "probe-5",
+      "reason": "exhausted"
+    },
+    {
+      "event": "start",
+      "task_id": "probe-6",
+      "target_label": "orange"
+    },
+    {
+      "event": "search_finished",
+      "task_id": "probe-6",
+      "reason": "timeout"
+    },
+    {
+      "event": "search_finished",
+      "task_id": "probe-6",
+      "reason": "exhausted"
+    },
+    {
+      "event": "start",
+      "task_id": "probe-7",
+      "target_label": "apple"
+    },
+    {
+      "event": "cancel",
+      "task_id": "probe-7"
+    },
+    {
+      "event": "start",
+      "task_id": "probe-8",
+      "target_label": "mouse"
+    },
+    {
+      "event": "cancel",
+      "task_id": "probe-8"
+    },
+    {
+      "event": "start",
+      "task_id": "probe-9",
+      "target_label": "teacup"
+    },
+    {
+      "event": "start",
+      "task_id": "probe-10",
+      "target_label": "keyboard"
+    },
+    {
+      "event": "search_finished",
+      "task_id": "probe-9",
+      "reason": "exhausted"
+    },
+    {
+      "event": "cancel",
+      "task_id": "probe-10"
+    },
+    {
+      "event": "explode",
+      "task_id": "probe-11"
+    },
+    {
+      "event": "start",
+      "task_id": "probe-11",
+      "target_label": "person"
+    },
+    {
+      "event": "start",
+      "task_id": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "target_label": "banana"
+    },
+    {
+      "event": "start",
+      "task_id": "probe-11",
+      "target_label": "../../../etc/passwd"
+    },
+    {
+      "event": "search_finished",
+      "task_id": "probe-11",
+      "reason": "exhausted"
+    }
+  ]
+}

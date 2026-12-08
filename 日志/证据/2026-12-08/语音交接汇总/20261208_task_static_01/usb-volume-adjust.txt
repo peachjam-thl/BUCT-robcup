@@ -1,0 +1,7 @@
+Simple mixer control 'PCM',0
+  Capabilities: pvolume pswitch pswitch-joined
+  Playback channels: Front Left - Front Right
+  Limits: Playback 0 - 37
+  Mono:
+  Front Left: Playback 30 [81%] [-7.00dB] [on]
+  Front Right: Playback 30 [81%] [-7.00dB] [on]

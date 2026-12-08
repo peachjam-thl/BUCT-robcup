@@ -1,0 +1,27 @@
+[
+  {
+    "file": "search_start.wav",
+    "returncode": 0,
+    "stderr": ""
+  },
+  {
+    "file": "target_found.wav",
+    "returncode": 0,
+    "stderr": ""
+  },
+  {
+    "file": "position_unknown.wav",
+    "returncode": 0,
+    "stderr": ""
+  },
+  {
+    "file": "search_not_found.wav",
+    "returncode": 0,
+    "stderr": ""
+  },
+  {
+    "file": "task_cancelled.wav",
+    "returncode": 0,
+    "stderr": ""
+  }
+]

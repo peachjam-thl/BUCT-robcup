@@ -1,0 +1,108 @@
+[INFO] [1796698746.714077542] [target_announcer]: task mode topic=/task_event queue=8 gap=0.0 demo_location=false search_timeout=0.0
+[INFO] [1796698747.151243559] [target_announcer]: TASK_START task=probe-1 target=banana epoch=1
+[INFO] [1796698747.154043109] [target_announcer]: [QUEUE] task=probe-1 epoch=1 label=start prio=1 wavs=status/search_start.wav,banana.wav
+[INFO] [1796698747.158174746] [target_announcer]: [PLAY] task=probe-1 epoch=1 label=start prio=1 wavs=status/search_start.wav,banana.wav wav=status/search_start.wav
+[INFO] [1796698749.925280916] [target_announcer]: [PLAY] task=probe-1 epoch=1 label=start prio=1 wavs=status/search_start.wav,banana.wav wav=banana.wav
+[INFO] [1796698751.236272279] [target_announcer]: [SPOKEN] task=probe-1 epoch=1 label=start prio=1 wavs=status/search_start.wav,banana.wav (aplay exit=0 per file; audibility unverified)
+[INFO] [1796698752.082734384] [target_announcer]: TASK_SKIP duplicate_start task=probe-1
+[INFO] [1796698752.383556499] [target_announcer]: TASK_REVOKE task=probe-1 why=superseded epoch=2
+[INFO] [1796698752.385885714] [target_announcer]: TASK_START task=probe-2 target=banana epoch=3
+[INFO] [1796698752.388140845] [target_announcer]: [REVOKE] task=probe-1 dropped_pending=0
+[INFO] [1796698752.390188768] [target_announcer]: [QUEUE] task=probe-2 epoch=3 label=start prio=1 wavs=status/search_start.wav,banana.wav
+[INFO] [1796698752.396352160] [target_announcer]: [PLAY] task=probe-2 epoch=3 label=start prio=1 wavs=status/search_start.wav,banana.wav wav=status/search_start.wav
+[INFO] [1796698753.177893616] [target_announcer]: TASK_REVOKE task=probe-2 why=superseded epoch=4
+[INFO] [1796698753.180087622] [target_announcer]: TASK_START task=probe-3 target=banana epoch=5
+[INFO] [1796698753.182193461] [target_announcer]: [REVOKE] task=probe-2 dropped_pending=0
+[INFO] [1796698753.184224301] [target_announcer]: [QUEUE] task=probe-3 epoch=5 label=start prio=1 wavs=status/search_start.wav,banana.wav
+[INFO] [1796698753.221420699] [target_announcer]: [CANCELLED_AUDIO] task=probe-2 epoch=3 label=start prio=1 wavs=status/search_start.wav,banana.wav at=status/search_start.wav
+[INFO] [1796698753.223818081] [target_announcer]: [PLAY] task=probe-3 epoch=5 label=start prio=1 wavs=status/search_start.wav,banana.wav wav=status/search_start.wav
+[INFO] [1796698754.345392342] [target_announcer]: TASK_REVOKE task=probe-3 why=superseded epoch=6
+[INFO] [1796698754.347580140] [target_announcer]: TASK_START task=probe-4 target=cup epoch=7
+[INFO] [1796698754.349721896] [target_announcer]: [REVOKE] task=probe-3 dropped_pending=0
+[INFO] [1796698754.351829069] [target_announcer]: [QUEUE] task=probe-4 epoch=7 label=start prio=1 wavs=status/search_start.wav,cup.wav
+[INFO] [1796698754.415857003] [target_announcer]: [CANCELLED_AUDIO] task=probe-3 epoch=5 label=start prio=1 wavs=status/search_start.wav,banana.wav at=status/search_start.wav
+[INFO] [1796698754.418169968] [target_announcer]: [PLAY] task=probe-4 epoch=7 label=start prio=1 wavs=status/search_start.wav,cup.wav wav=status/search_start.wav
+[INFO] [1796698754.812556099] [target_announcer]: TASK_FOUND task=probe-4 target=cup stamp=1796698754808405128 position=unknown
+[INFO] [1796698754.814745188] [target_announcer]: [QUEUE] task=probe-4 epoch=7 label=result prio=2 wavs=status/target_found.wav,cup.wav,status/position_unknown.wav
+[INFO] [1796698754.857462686] [target_announcer]: [CANCELLED_AUDIO] task=probe-4 epoch=7 label=start prio=1 wavs=status/search_start.wav,cup.wav at=status/search_start.wav
+[INFO] [1796698754.859789151] [target_announcer]: [PLAY] task=probe-4 epoch=7 label=result prio=2 wavs=status/target_found.wav,cup.wav,status/position_unknown.wav wav=status/target_found.wav
+[INFO] [1796698757.174394358] [target_announcer]: [PLAY] task=probe-4 epoch=7 label=result prio=2 wavs=status/target_found.wav,cup.wav,status/position_unknown.wav wav=cup.wav
+[INFO] [1796698758.435102206] [target_announcer]: [PLAY] task=probe-4 epoch=7 label=result prio=2 wavs=status/target_found.wav,cup.wav,status/position_unknown.wav wav=status/position_unknown.wav
+[INFO] [1796698761.108783401] [target_announcer]: [SPOKEN] task=probe-4 epoch=7 label=result prio=2 wavs=status/target_found.wav,cup.wav,status/position_unknown.wav (aplay exit=0 per file; audibility unverified)
+[INFO] [1796698762.949468874] [target_announcer]: TASK_SKIP search_finished_after_found task=probe-4
+[INFO] [1796698763.154148996] [target_announcer]: TASK_REVOKE task=probe-4 why=superseded epoch=8
+[INFO] [1796698763.156549544] [target_announcer]: TASK_START task=probe-5 target=book epoch=9
+[INFO] [1796698763.158854968] [target_announcer]: [REVOKE] task=probe-4 dropped_pending=0
+[INFO] [1796698763.160994849] [target_announcer]: [QUEUE] task=probe-5 epoch=9 label=start prio=1 wavs=status/search_start.wav,book.wav
+[INFO] [1796698763.165278277] [target_announcer]: [PLAY] task=probe-5 epoch=9 label=start prio=1 wavs=status/search_start.wav,book.wav wav=status/search_start.wav
+[INFO] [1796698764.129205215] [target_announcer]: TASK_FINISHED task=probe-5 reason=exhausted
+[INFO] [1796698764.131520055] [target_announcer]: [QUEUE] task=probe-5 epoch=9 label=not_found prio=1 wavs=status/search_not_found.wav
+[INFO] [1796698764.207288894] [target_announcer]: [CANCELLED_AUDIO] task=probe-5 epoch=9 label=start prio=1 wavs=status/search_start.wav,book.wav at=status/search_start.wav
+[INFO] [1796698764.209529026] [target_announcer]: [PLAY] task=probe-5 epoch=9 label=not_found prio=1 wavs=status/search_not_found.wav wav=status/search_not_found.wav
+[INFO] [1796698767.630058097] [target_announcer]: [SPOKEN] task=probe-5 epoch=9 label=not_found prio=1 wavs=status/search_not_found.wav (aplay exit=0 per file; audibility unverified)
+[INFO] [1796698768.132939471] [target_announcer]: TASK_REVOKE task=probe-5 why=superseded epoch=10
+[INFO] [1796698768.135135852] [target_announcer]: TASK_START task=probe-6 target=orange epoch=11
+[INFO] [1796698768.137344067] [target_announcer]: [REVOKE] task=probe-5 dropped_pending=0
+[INFO] [1796698768.139396114] [target_announcer]: [QUEUE] task=probe-6 epoch=11 label=start prio=1 wavs=status/search_start.wav,orange.wav
+[INFO] [1796698768.145091255] [target_announcer]: [PLAY] task=probe-6 epoch=11 label=start prio=1 wavs=status/search_start.wav,orange.wav wav=status/search_start.wav
+[INFO] [1796698770.913145739] [target_announcer]: [PLAY] task=probe-6 epoch=11 label=start prio=1 wavs=status/search_start.wav,orange.wav wav=orange.wav
+[INFO] [1796698772.174370730] [target_announcer]: [SPOKEN] task=probe-6 epoch=11 label=start prio=1 wavs=status/search_start.wav,orange.wav (aplay exit=0 per file; audibility unverified)
+[INFO] [1796698772.338413772] [target_announcer]: TASK_FINISHED task=probe-6 reason=timeout
+[INFO] [1796698772.340684403] [target_announcer]: [QUEUE] task=probe-6 epoch=11 label=not_found prio=1 wavs=status/search_not_found.wav
+[INFO] [1796698772.347358630] [target_announcer]: [PLAY] task=probe-6 epoch=11 label=not_found prio=1 wavs=status/search_not_found.wav wav=status/search_not_found.wav
+[INFO] [1796698772.348119758] [target_announcer]: TASK_SKIP search_finished_after_not_found task=probe-6
+[INFO] [1796698775.768346597] [target_announcer]: [SPOKEN] task=probe-6 epoch=11 label=not_found prio=1 wavs=status/search_not_found.wav (aplay exit=0 per file; audibility unverified)
+[INFO] [1796698776.339376187] [target_announcer]: TASK_REVOKE task=probe-6 why=superseded epoch=12
+[INFO] [1796698776.341639694] [target_announcer]: TASK_START task=probe-7 target=apple epoch=13
+[INFO] [1796698776.343897992] [target_announcer]: [REVOKE] task=probe-6 dropped_pending=0
+[INFO] [1796698776.345978622] [target_announcer]: [QUEUE] task=probe-7 epoch=13 label=start prio=1 wavs=status/search_start.wav,apple.wav
+[INFO] [1796698776.351575888] [target_announcer]: [PLAY] task=probe-7 epoch=13 label=start prio=1 wavs=status/search_start.wav,apple.wav wav=status/search_start.wav
+[INFO] [1796698776.944312329] [target_announcer]: TASK_REVOKE task=probe-7 why=cancel epoch=14
+[INFO] [1796698776.946444668] [target_announcer]: TASK_CANCEL task=probe-7
+[INFO] [1796698776.948574007] [target_announcer]: [REVOKE] task=probe-7 dropped_pending=0
+[INFO] [1796698776.950808097] [target_announcer]: [QUEUE] task=probe-7 epoch=14 label=cancel prio=3 wavs=status/task_cancelled.wav
+[INFO] [1796698776.991119209] [target_announcer]: [CANCELLED_AUDIO] task=probe-7 epoch=13 label=start prio=1 wavs=status/search_start.wav,apple.wav at=status/search_start.wav
+[INFO] [1796698776.993350757] [target_announcer]: [PLAY] task=probe-7 epoch=14 label=cancel prio=3 wavs=status/task_cancelled.wav wav=status/task_cancelled.wav
+[INFO] [1796698779.156880431] [target_announcer]: [SPOKEN] task=probe-7 epoch=14 label=cancel prio=3 wavs=status/task_cancelled.wav (aplay exit=0 per file; audibility unverified)
+[INFO] [1796698779.954106849] [target_announcer]: TASK_REVOKE task=probe-7 why=superseded epoch=15
+[INFO] [1796698779.956249063] [target_announcer]: TASK_START task=probe-8 target=mouse epoch=16
+[INFO] [1796698779.958466819] [target_announcer]: [REVOKE] task=probe-7 dropped_pending=0
+[INFO] [1796698779.960556825] [target_announcer]: [QUEUE] task=probe-8 epoch=16 label=start prio=1 wavs=status/search_start.wav,mouse.wav
+[INFO] [1796698779.964767420] [target_announcer]: [PLAY] task=probe-8 epoch=16 label=start prio=1 wavs=status/search_start.wav,mouse.wav wav=status/search_start.wav
+[INFO] [1796698780.420357515] [target_announcer]: TASK_FOUND task=probe-8 target=mouse stamp=1796698780416085336 position=unknown
+[INFO] [1796698780.422869480] [target_announcer]: [QUEUE] task=probe-8 epoch=16 label=result prio=2 wavs=status/target_found.wav,mouse.wav,status/position_unknown.wav
+[INFO] [1796698780.456465531] [target_announcer]: [CANCELLED_AUDIO] task=probe-8 epoch=16 label=start prio=1 wavs=status/search_start.wav,mouse.wav at=status/search_start.wav
+[INFO] [1796698780.458716787] [target_announcer]: [PLAY] task=probe-8 epoch=16 label=result prio=2 wavs=status/target_found.wav,mouse.wav,status/position_unknown.wav wav=status/target_found.wav
+[INFO] [1796698782.773840561] [target_announcer]: [PLAY] task=probe-8 epoch=16 label=result prio=2 wavs=status/target_found.wav,mouse.wav,status/position_unknown.wav wav=mouse.wav
+[INFO] [1796698783.051930704] [target_announcer]: TASK_REVOKE task=probe-8 why=cancel epoch=17
+[INFO] [1796698783.054080459] [target_announcer]: TASK_RESULT_AUDIO_CANCELLED task=probe-8 (已找到事实保留)
+[INFO] [1796698783.056113132] [target_announcer]: TASK_CANCEL task=probe-8
+[INFO] [1796698783.058216804] [target_announcer]: [REVOKE] task=probe-8 dropped_pending=0
+[INFO] [1796698783.060311310] [target_announcer]: [QUEUE] task=probe-8 epoch=17 label=cancel prio=3 wavs=status/task_cancelled.wav
+[INFO] [1796698783.112108536] [target_announcer]: [CANCELLED_AUDIO] task=probe-8 epoch=16 label=result prio=2 wavs=status/target_found.wav,mouse.wav,status/position_unknown.wav at=mouse.wav
+[INFO] [1796698783.114351709] [target_announcer]: [PLAY] task=probe-8 epoch=17 label=cancel prio=3 wavs=status/task_cancelled.wav wav=status/task_cancelled.wav
+[INFO] [1796698785.279010046] [target_announcer]: [SPOKEN] task=probe-8 epoch=17 label=cancel prio=3 wavs=status/task_cancelled.wav (aplay exit=0 per file; audibility unverified)
+[INFO] [1796698786.061038738] [target_announcer]: TASK_REVOKE task=probe-8 why=superseded epoch=18
+[INFO] [1796698786.063195577] [target_announcer]: TASK_START task=probe-9 target=teacup epoch=19
+[INFO] [1796698786.065404750] [target_announcer]: [REVOKE] task=probe-8 dropped_pending=0
+[INFO] [1796698786.067435131] [target_announcer]: [QUEUE] task=probe-9 epoch=19 label=start prio=1 wavs=status/search_start.wav,teacup.wav
+[INFO] [1796698786.071664059] [target_announcer]: [PLAY] task=probe-9 epoch=19 label=start prio=1 wavs=status/search_start.wav,teacup.wav wav=status/search_start.wav
+[INFO] [1796698786.471596907] [target_announcer]: TASK_REVOKE task=probe-9 why=superseded epoch=20
+[INFO] [1796698786.474019622] [target_announcer]: TASK_START task=probe-10 target=keyboard epoch=21
+[INFO] [1796698786.476638046] [target_announcer]: [REVOKE] task=probe-9 dropped_pending=0
+[INFO] [1796698786.478955719] [target_announcer]: [QUEUE] task=probe-10 epoch=21 label=start prio=1 wavs=status/search_start.wav,keyboard.wav
+[INFO] [1796698786.511385975] [target_announcer]: [CANCELLED_AUDIO] task=probe-9 epoch=19 label=start prio=1 wavs=status/search_start.wav,teacup.wav at=status/search_start.wav
+[INFO] [1796698786.513684856] [target_announcer]: [PLAY] task=probe-10 epoch=21 label=start prio=1 wavs=status/search_start.wav,keyboard.wav wav=status/search_start.wav
+[INFO] [1796698787.279939668] [target_announcer]: TASK_SKIP search_finished_other_task task=probe-9
+[INFO] [1796698788.485402722] [target_announcer]: TASK_REVOKE task=probe-10 why=cancel epoch=22
+[INFO] [1796698788.487517645] [target_announcer]: TASK_CANCEL task=probe-10
+[INFO] [1796698788.489614317] [target_announcer]: [REVOKE] task=probe-10 dropped_pending=0
+[INFO] [1796698788.491670406] [target_announcer]: [QUEUE] task=probe-10 epoch=22 label=cancel prio=3 wavs=status/task_cancelled.wav
+[INFO] [1796698788.558578923] [target_announcer]: [CANCELLED_AUDIO] task=probe-10 epoch=21 label=start prio=1 wavs=status/search_start.wav,keyboard.wav at=status/search_start.wav
+[INFO] [1796698788.560885596] [target_announcer]: [PLAY] task=probe-10 epoch=22 label=cancel prio=3 wavs=status/task_cancelled.wav wav=status/task_cancelled.wav
+[INFO] [1796698790.724596889] [target_announcer]: [SPOKEN] task=probe-10 epoch=22 label=cancel prio=3 wavs=status/task_cancelled.wav (aplay exit=0 per file; audibility unverified)
+[WARN] [1796698791.085865709] [target_announcer]: [TASK_REJECT] unknown event 'explode' payload='{"event": "explode", "task_id": "probe-11"}'
+[WARN] [1796698791.236551328] [target_announcer]: [TASK_REJECT] target_label not whitelisted payload='{"event": "start", "task_id": "probe-11", "target_label": "person"}'
+[WARN] [1796698791.386941572] [target_announcer]: [TASK_REJECT] task_id longer than 64 payload='{"event": "start", "task_id": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx", "target_label": "banana"}'
+[WARN] [1796698791.537853400] [target_announcer]: [TASK_REJECT] target_label not whitelisted payload='{"event": "start", "task_id": "probe-11", "target_label": "../../../etc/passwd"}'
+[INFO] [1796698792.098725389] [target_announcer]: TASK_SKIP search_finished_other_task task=probe-11
